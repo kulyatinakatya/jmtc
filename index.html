@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>635 ГБ интервью. Ни одного поискового запроса</title>
+<meta name="description" content="Как подготовить полевые интервью к публикации: структура, пайплайн, анонимизация и согласия. На примере «Острова сокровищ».">
+<style>
+:root{
+  --bg:#fff; --text:#333; --muted:#6b6f76; --faint:#9aa0a8;
+  --accent:#2F6FED; --accent-soft:#eaf1fe; --accent-line:#cfe0fd;
+  --line:#d9dce1; --line-soft:#e9ebee; --panel:#f6f7f9; --panel-2:#f0f1f4;
+  --red:#D9534F; --red-soft:#fbeaea; --green:#5CB85C; --green-soft:#ebf6eb;
+  --folder:#E9B949; --folder-dark:#D29F2E;
+  --font:"Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --hand:"Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS","Chalkboard SE",cursive;
+  --shadow:0 8px 28px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- общие элементы ---------- */
+.act{position:relative;padding:96px 24px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.act-num{position:absolute;top:28px;left:32px;font-size:12px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+.lead{font-size:clamp(20px,2.6vw,28px);font-weight:300;line-height:1.35;text-align:center;max-width:760px;margin:0 0 40px;color:#2b2d31}
+.final-line{margin-top:40px;font-size:clamp(17px,2vw,21px);font-weight:300;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease;max-width:720px}
+.final-line.show{opacity:1;transform:none}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:16px;min-height:20px}
+
+.win{width:100%;max-width:980px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.05);overflow:hidden}
+.win-title{height:32px;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;color:#555}
+.win-title .ttl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-ctrl{display:flex;gap:14px;color:#888;font-size:12px;user-select:none}
+.win-ctrl span{width:10px;text-align:center}
+.addr{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line-soft);font-size:12.5px;color:#555;background:#fff}
+.addr .nav{border:1px solid transparent;background:none;border-radius:3px;width:26px;height:24px;display:grid;place-items:center;cursor:pointer;color:#555}
+.addr .nav:disabled{opacity:.35;cursor:default}
+.addr .nav:not(:disabled):hover{background:var(--accent-soft);border-color:var(--accent-line)}
+.addr .path{flex:1;border:1px solid var(--line);border-radius:3px;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff}
+.addr .path b{font-weight:400;color:#333}
+.statusbar{border-top:1px solid var(--line-soft);padding:4px 12px;font-size:12px;color:var(--muted);background:#fcfcfd;min-height:26px}
+
+/* иконки */
+.ico{display:block}
+.item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:1px solid transparent;border-radius:3px;cursor:default;user-select:none;-webkit-user-select:none;text-align:center;background:none}
+.item:hover{background:var(--accent-soft);border-color:var(--accent-line)}
+.item .nm{font-size:12.5px;line-height:1.3;word-break:break-word;max-width:130px}
+
+/* диалоги и тосты */
+.overlay{position:fixed;inset:0;background:rgba(20,24,30,.18);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px;opacity:0;transition:opacity .22s ease}
+.overlay.show{opacity:1}
+.dlg{width:100%;max-width:420px;background:#fff;border:1px solid #9aa3ad;border-radius:6px;box-shadow:var(--shadow);transform:scale(.96);transition:transform .22s ease;overflow:hidden}
+.overlay.show .dlg{transform:none}
+.dlg-title{height:32px;display:flex;align-items:center;padding:0 6px 0 12px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12.5px}
+.dlg-title .ttl{flex:1}
+.dlg-x{width:32px;height:26px;border:0;background:none;cursor:pointer;border-radius:3px;font-size:14px;color:#555}
+.dlg-x:hover{background:#e81123;color:#fff}
+.dlg-body{display:flex;gap:14px;padding:20px 20px 18px;font-size:14px;align-items:flex-start}
+.dlg-body p{margin:0}
+.dlg-body .sub{color:var(--muted);font-size:13px;margin-top:6px}
+.dlg-btns{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;background:var(--panel);border-top:1px solid var(--line-soft)}
+.btn{min-width:84px;padding:5px 14px;border:1px solid #adb3bb;background:#fdfdfd;border-radius:3px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.btn.primary{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:1100;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 32px)}
+.toast{width:340px;max-width:100%;background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;box-shadow:var(--shadow);padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:flex-start;opacity:0;transform:translateX(20px);transition:opacity .25s ease,transform .25s ease}
+.toast.show{opacity:1;transform:none}
+.toast b{display:block;font-weight:600;font-size:12.5px;margin-bottom:2px}
+
+/* перетаскивание */
+.ghost{position:fixed;z-index:2000;pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.18);background:#fff;border-radius:4px;opacity:.96;transition:none}
+.ghost.back{transition:left .2s ease,top .2s ease,opacity .2s ease}
+.drag-src{opacity:.3}
+.drop-hot{outline:2px dashed var(--accent);outline-offset:2px;background:var(--accent-soft)!important}
+
+/* ---------- АКТ 1: Тишина ---------- */
+#silence{background:#fff;align-items:flex-start;justify-content:center}
+#silence .wrap{width:100%;max-width:980px;margin:0 auto;padding-left:clamp(0px,6vw,80px)}
+#silence .crumbs{font-size:12.5px;color:var(--faint);margin-bottom:56px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#silence .big{font-size:120px;font-weight:200;line-height:1;color:#333;letter-spacing:-.02em;margin:0}
+#silence .big small{font-size:.32em;font-weight:300;margin-left:.15em;letter-spacing:0}
+#silence .sub{font-size:clamp(18px,2.2vw,24px);font-weight:300;margin:18px 0 0;color:#444}
+#silence .sub span{color:var(--faint)}
+#silence .file-zone{margin-top:72px;display:flex;align-items:flex-start;gap:36px;flex-wrap:wrap}
+#silence .details{font-size:12.5px;color:var(--faint);line-height:1.9;padding-top:14px}
+#silence .details div span{display:inline-block;min-width:108px;color:#aab0b8}
+#silence .item{width:150px}
+#silence .item:focus-visible{outline:1px dotted #333}
+#silence .note{font-family:var(--hand);font-size:clamp(20px,2.4vw,26px);color:#3a3d42;margin:26px 0 0 18px;transform:rotate(-2deg);transform-origin:left;display:inline-block}
+#silence .note::before{content:"";display:inline-block;width:38px;height:22px;margin-right:10px;vertical-align:-2px;border-left:1.5px solid #555;border-bottom:1.5px solid #555;border-bottom-left-radius:14px;transform:translateY(-12px)}
+@media (max-width:640px){#silence .big{font-size:64px}#silence .file-zone{margin-top:48px;gap:12px}}
+
+/* ---------- АКТ 2: Диагноз ---------- */
+#diagnosis{background:var(--panel)}
+#diagnosis .win{max-width:1080px}
+.dz-stage{position:relative;height:clamp(460px,64vh,620px);overflow:hidden;background:#fff;touch-action:pan-y}
+.dz-files{position:absolute;left:0;right:0;top:0;bottom:132px}
+.dz-file{position:absolute;width:142px;display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid transparent;border-radius:3px;font-size:12px;line-height:1.25;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;background:rgba(255,255,255,.92);will-change:transform}
+.dz-file:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.dz-file.sel{border-color:var(--accent);background:var(--accent-soft)}
+.dz-file .ico{flex:none}
+.dz-file .t{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-all}
+.dz-folders{position:absolute;left:0;right:0;bottom:0;height:132px;border-top:1px solid var(--line-soft);display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,44px);padding:0 12px;background:#fcfcfd;transition:opacity .4s ease}
+.dz-folder{width:120px;padding:8px 4px;transition:transform .55s cubic-bezier(.6,0,.4,1),opacity .55s ease}
+.dz-folder .cnt{font-size:11px;color:var(--faint);min-height:15px}
+.dz-folder.bump{animation:bump .3s ease}
+@keyframes bump{50%{transform:scale(1.08)}}
+.dz-final{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.dz-final.show{opacity:1;pointer-events:auto}
+.dz-final .item{width:160px}
+.dz-final .pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.dz-final .remark{font-size:13px;color:var(--muted);margin-top:22px;opacity:0;transition:opacity .8s ease .6s}
+.dz-final.show .remark{opacity:1}
+.dz-start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px;pointer-events:none}
+@media (max-width:700px){
+  .dz-stage{height:560px}
+  .dz-files{bottom:190px}
+  .dz-folders{height:190px;flex-wrap:wrap;align-content:center;gap:2px 6px}
+  .dz-folder{width:31%;padding:4px}
+  .dz-folder .nm{font-size:11.5px}
+  .dz-file{width:118px;font-size:11px}
+}
+
+/* ---------- АКТ 3: Тупик ---------- */
+#deadend{background:#fafbfc}
+.de-view{min-height:360px;padding:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;align-content:start;transition:opacity .25s ease,transform .25s ease}
+.de-view.enter{opacity:0;transform:scale(.98)}
+.de-view.single{display:flex;align-items:center;justify-content:center}
+.de-view .item{cursor:pointer}
+.de-view .item.off{opacity:.4;cursor:not-allowed}
+.de-view .item.off:hover{background:none;border-color:transparent}
+.de-rename{font:inherit;font-size:12.5px;width:150px;text-align:center;border:1px solid var(--accent);padding:1px 4px;outline:none;border-radius:0}
+.de-sel{background:var(--accent);color:#fff;padding:0 3px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:5px 8px;text-align:left;white-space:nowrap}
+.tbl th{background:var(--panel);font-weight:600}
+.tbl td.off{color:var(--faint)}
+
+/* ---------- АКТ 4: Механика ---------- */
+#pipeline{background:#fcfdfe}
+.pl-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;width:100%;max-width:1080px;margin-bottom:34px}
+.pl-slot{position:relative;min-height:182px;border:1.5px dashed #c5cad1;border-radius:6px;display:flex;align-items:stretch;justify-content:center;transition:border-color .25s ease,background .25s ease}
+.pl-slot .num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28px;font-weight:200;color:#c5cad1}
+.pl-slot.wrong{border-color:var(--red);background:var(--red-soft)}
+.pl-slot.filled{border-style:solid;border-color:var(--line)}
+.pl-slot.filled .num{display:none}
+.pl-done .pl-slot{border-color:transparent}
+.pl-done .pl-slot:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:20px;height:2px;background:var(--accent);animation:grow .3s ease both}
+.pl-done .pl-slot:not(:last-child)::before{content:"";position:absolute;right:-25px;top:calc(50% - 5px);border:6px solid transparent;border-left:7px solid var(--accent);border-right:0;animation:grow .3s ease both}
+@keyframes grow{from{opacity:0}to{opacity:1}}
+.pl-pool{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%;max-width:1080px;min-height:190px;transition:opacity .3s ease,min-height .3s ease}
+.pl-card{width:196px;background:#fff;border:1px solid var(--line);border-radius:5px;padding:14px 14px 12px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column;gap:8px;text-align:left}
+.pl-card:hover{box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.pl-card h3{margin:0;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.pl-card p{margin:0;font-size:12.5px;color:#555;line-height:1.4}
+.pl-card.anon{background:linear-gradient(180deg,#f3f7ff,#fff);border-color:var(--accent-line)}
+.pl-card .lock{margin-left:auto;color:var(--accent)}
+.pl-card .mv{display:none;align-self:flex-start;margin-top:4px;font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:3px;background:var(--panel);cursor:pointer}
+.pl-card.shake{animation:shake .3s ease}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pl-slot .pl-card{width:100%;cursor:default;border-color:transparent;background:transparent}
+.pl-slot .pl-card.anon{background:linear-gradient(180deg,#f3f7ff,#fff)}
+.pl-slot.filled{background:#fff}
+.pl-done .pl-slot .pl-card{cursor:pointer}
+.pl-done .pl-slot{border:1px solid var(--line)}
+.pl-done .pl-slot:hover{border-color:var(--accent)}
+.pl-detail{max-height:0;overflow:hidden;font-size:12.5px;color:var(--accent);transition:max-height .3s ease,padding .3s ease;border-top:1px solid transparent}
+.pl-card.open .pl-detail{max-height:80px;padding-top:8px;border-top-color:var(--line-soft)}
+.pl-chev{font-size:11px;color:var(--faint);display:none}
+.pl-done .pl-chev{display:block}
+@media (hover:none),(max-width:820px){.pl-pool .pl-card .mv{display:inline-block}}
+@media (max-width:820px){
+  .pl-slots{grid-template-columns:1fr;gap:26px;max-width:420px}
+  .pl-slot{min-height:110px}
+  .pl-pool{flex-direction:column;align-items:center}
+  .pl-card{width:100%;max-width:420px}
+  .pl-done .pl-slot:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-22px;width:2px;height:18px}
+  .pl-done .pl-slot:not(:last-child)::before{right:auto;left:calc(50% - 5px);top:auto;bottom:-27px;border:6px solid transparent;border-top:7px solid var(--accent);border-bottom:0}
+}
+
+/* ---------- АКТ 5: Карточка ---------- */
+#card{background:#fff}
+.cd-grid{display:grid;grid-template-columns:260px 1fr;gap:28px;width:100%;max-width:1080px;align-items:start}
+.cd-stack{border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.cd-stack .win-title{height:30px}
+.cd-list{padding:6px;display:flex;flex-direction:column;gap:1px;max-height:560px;overflow:auto}
+.cd-group{font-size:11px;color:var(--faint);padding:8px 8px 2px;text-transform:uppercase;letter-spacing:.06em}
+.cd-file{position:relative;display:flex;align-items:center;gap:8px;padding:4px 8px;border:1px solid transparent;border-radius:3px;font-size:12.5px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;background:none;text-align:left;width:100%}
+.cd-file:hover,.cd-file.sel{background:var(--accent-soft);border-color:var(--accent-line)}
+.cd-file.used{color:var(--faint)}
+.cd-file.used .ico{opacity:.5}
+.tip{position:fixed;z-index:1500;background:#ffffe1;border:1px solid #767676;padding:4px 8px;font-size:12px;box-shadow:2px 2px 4px rgba(0,0,0,.15);pointer-events:none;opacity:0;transition:opacity .15s ease;white-space:nowrap}
+.tip.show{opacity:1}
+.form1c{border:1px solid #b9bec5;border-radius:4px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05);overflow:hidden;transition:max-height .4s ease}
+.f-head{display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(#fbfbf7,#f1f1ea);border-bottom:1px solid #d4d4c8;font-size:15px}
+.f-head .star{color:#c9a227}
+.f-head .ttl{flex:1;font-weight:400}
+.f-tool{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 14px;border-bottom:1px solid var(--line-soft);background:#fafaf7;font-size:12.5px}
+.f-tool .chip{border:1px solid #c9ccd1;border-radius:3px;padding:2px 10px;background:#fff;color:#888}
+.f-anon{display:none;align-items:center;gap:8px;margin-left:auto;padding:2px 10px;border:1px solid var(--accent);border-radius:3px;background:var(--accent-soft);cursor:pointer;color:#222;animation:grow .25s ease}
+.f-anon.show{display:inline-flex}
+.f-anon input{accent-color:var(--accent);width:15px;height:15px;margin:0;cursor:pointer}
+.f-body{padding:16px 14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-slot{border:1px solid #d4d7dc;border-radius:3px;background:#fff;min-height:150px;display:flex;flex-direction:column}
+.f-slot>label{font-size:12px;color:#555;padding:5px 10px;background:#f4f4f0;border-bottom:1px solid #e3e3dc}
+.f-drop{flex:1;margin:10px;border:1px dashed #c3c7cd;background:#f6f6f6;border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:12.5px;padding:10px;text-align:center}
+.f-content{flex:1;padding:10px;font-size:13px;display:flex;flex-direction:column;gap:8px;animation:grow .25s ease}
+.f-fname{display:flex;align-items:center;gap:6px;font-size:12px;color:#555;font-family:Consolas,"SF Mono",Menlo,monospace}
+.mark{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:2px 8px;border-radius:3px;border:1px solid var(--red);color:var(--red);background:var(--red-soft);cursor:pointer;transition:all .25s ease}
+.mark::before{content:"!";display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:var(--red);color:#fff;font-size:10px;font-weight:700}
+.mark.ok{border-color:var(--green);color:#3e8e3e;background:var(--green-soft);cursor:default}
+.mark.ok::before{content:"✓";background:var(--green)}
+.mark.neutral{border-color:#b8bcc2;color:#555;background:#f2f3f5;cursor:default}
+.mark.neutral::before{content:"i";background:#9aa0a8}
+.player{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:20px;padding:5px 12px 5px 6px;background:#fafbfc}
+.player .pb{width:26px;height:26px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.player .wave{flex:1;height:22px;display:flex;align-items:center;gap:2px;overflow:hidden}
+.player .wave i{display:block;width:2px;background:#b9c4d6;border-radius:1px;flex:none}
+.player.masked .wave i{background:#cfd3d9;height:3px!important}
+.player .tm{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.tr{font-size:13px;line-height:1.55;color:#333;background:#fbfbf9;border:1px solid var(--line-soft);padding:8px 10px;border-radius:2px}
+.nm-red{color:var(--red);background:var(--red-soft);padding:0 2px;border-radius:2px;transition:all .25s ease}
+.nm-anon{color:#555;background:#eceef1;padding:0 2px;border-radius:2px;font-family:Consolas,Menlo,monospace;font-size:.92em}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0}
+.thumb{display:flex;gap:12px;align-items:center}
+.thumb svg{flex:none;border:1px solid var(--line);border-radius:2px}
+.thumb .cap{font-size:12px;color:var(--muted)}
+.f-status{padding:8px 14px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted);background:#fafaf7;min-height:34px}
+.f-slot.reject{animation:shake .3s ease}
+.saved-row{display:none;align-items:center;gap:12px;padding:12px 14px;font-size:13.5px;border:1px solid #b9bec5;border-radius:4px;background:#fff;animation:grow .3s ease}
+.saved-row.show{display:flex}
+.saved-row .ok{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.saved-row .meta2{color:var(--muted);font-size:12.5px}
+.saved-row button{margin-left:auto}
+.form1c.closed{display:none}
+@media (max-width:860px){
+  .cd-grid{grid-template-columns:1fr}
+  .cd-list{max-height:260px}
+  .f-body{grid-template-columns:1fr}
+}
+
+/* ---------- АКТ 6: Честность ---------- */
+#honesty{background:#fdfdfe}
+.hn-box{width:100%;max-width:640px}
+.hn-row{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.hn-status{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1px solid #c3c7cd;background:#f4f4f2;border-radius:2px;padding:10px 12px;cursor:pointer;font-size:14px;text-align:left}
+.hn-status:hover{border-color:var(--accent);background:var(--accent-soft)}
+.hn-status .lbl{color:var(--muted)}
+.hn-status .arr{margin-left:auto;transition:transform .25s ease;color:#777}
+.hn-status[aria-expanded="true"] .arr{transform:rotate(90deg)}
+.hn-sign{flex:1 1 200px;border:1.5px dashed #b9bec5;background:#f7f7f7;border-radius:2px;padding:6px 12px;font-size:12px;color:var(--faint);display:flex;flex-direction:column;justify-content:space-between;min-height:58px}
+.hn-who{font-size:12px;color:var(--faint);margin-bottom:8px}
+.hn-list{margin-top:10px;border:1px solid var(--line);border-radius:4px;background:#fff;overflow:hidden;max-height:0;opacity:0;transition:max-height .3s ease,opacity .25s ease}
+.hn-list.open{max-height:420px;opacity:1}
+.hn-head{display:grid;grid-template-columns:1fr 120px;padding:5px 12px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line-soft);background:#fcfcfd}
+.hn-doc{display:grid;grid-template-columns:1fr 120px;align-items:center;width:100%;padding:7px 12px;border:0;border-bottom:1px solid var(--line-soft);background:none;text-align:left;cursor:pointer;font-size:13.5px}
+.hn-doc:last-child{border-bottom:0}
+.hn-doc .n{display:flex;align-items:center;gap:10px;min-width:0}
+.hn-doc .n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hn-doc .ty{font-size:12px;color:var(--faint)}
+.hn-doc:hover{background:var(--accent-soft)}
+.hn-doc.on{background:var(--accent);color:#fff}
+.hn-doc.on .ty{color:#dfe8ff}
+.hn-prev{margin-top:12px;min-height:46px;font-size:13.5px;border-left:3px solid var(--accent);padding:8px 12px;background:#f7f9fe;opacity:0;transition:opacity .25s ease}
+.hn-prev.show{opacity:1}
+.hn-prev b{font-weight:600}
+@media (max-width:520px){.hn-head,.hn-doc{grid-template-columns:1fr}.hn-head span:last-child,.hn-doc .ty{display:none}}
+
+/* ---------- АКТ 7: Сундук ---------- */
+#chest{background:#fff;padding-bottom:40px}
+.ch-grid{display:grid;grid-template-columns:1fr minmax(280px,360px) 1fr;grid-template-areas:"h1 chest h2" "h3 chest ." ;gap:20px 40px;width:100%;max-width:1000px;align-items:center}
+.ch-hint{width:150px;justify-self:center;cursor:pointer}
+.ch-hint.seen .nm::after{content:" ✓";color:var(--green)}
+.ch-h1{grid-area:h1}.ch-h2{grid-area:h2}.ch-h3{grid-area:h3}
+.ch-center{grid-area:chest;display:flex;flex-direction:column;align-items:center}
+.ch-svg{width:260px;max-width:100%;height:auto;overflow:visible}
+.ch-lid{transform-box:fill-box;transform-origin:0% 100%;transition:transform .3s ease}
+.ch-open .ch-lid{transform:translate(-6px,-14px) rotate(-24deg)}
+.ch-lock{transition:opacity .3s ease,transform .3s ease}
+.ch-open .ch-lock{opacity:0;transform:translateY(12px)}
+.ch-code{display:flex;align-items:center;gap:8px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.ch-code input{width:72px;height:44px;text-align:center;font:inherit;font-size:16px;letter-spacing:.06em;text-transform:uppercase;border:1.5px dashed #b4b9c0;background:#f3f3f3;border-radius:2px;outline:none;transition:border-color .2s ease,background .2s ease}
+.ch-code input:focus{border-color:var(--accent);background:#fff}
+.ch-code.err input{border-color:var(--red);border-style:solid;background:var(--red-soft)}
+.ch-code .dash{color:var(--faint)}
+.ch-code .btn{height:44px;margin-left:6px}
+.ch-inside{margin-top:24px;width:100%;max-width:560px;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:none;animation:grow .4s ease}
+.ch-inside.show{display:block}
+.ch-in-body{padding:22px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.ch-note{flex:1 1 260px;position:relative;background:#fffef6;border:1px solid #e6e2c8;padding:16px 16px 16px 54px;font-family:Consolas,"SF Mono",Menlo,monospace;font-size:13px;line-height:1.6;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ch-note .spot{position:absolute;left:14px;top:16px;width:26px;height:26px;border-radius:50%;background:#111;box-shadow:inset -3px -3px 0 rgba(255,255,255,.08)}
+.ch-note .fn{display:block;font-family:var(--font);font-size:11px;color:var(--faint);margin-bottom:4px}
+.ch-xlsx{width:150px;text-decoration:none;color:inherit}
+.ch-msg{font-size:13px;color:var(--muted);text-align:center;margin-top:14px;min-height:20px}
+.notepad{max-width:460px}
+.notepad .dlg-body{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:13.5px;line-height:1.6;background:#fff;display:block;min-height:110px}
+.notepad .menu{display:flex;gap:14px;padding:3px 12px;font-size:12px;color:#555;border-bottom:1px solid var(--line-soft)}
+.notepad mark{background:var(--accent-soft);color:var(--accent);padding:0 2px}
+footer{padding:40px 24px 32px;text-align:center;font-size:12px;color:var(--faint);border-top:1px solid var(--line-soft);background:#fff}
+@media (max-width:760px){
+  .ch-grid{grid-template-columns:1fr;grid-template-areas:"chest" "h1" "h2" "h3";gap:6px}
+  .ch-hint{width:auto;flex-direction:row;justify-self:stretch;gap:10px;text-align:left}
+  .ch-hint .nm{max-width:none}
+  .ch-code input{width:64px}
+}
+@media (max-width:480px){.act{padding:80px 16px}.act-num{left:16px;top:22px}.de-view{padding:16px;grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= АКТ 1. ТИШИНА ================= -->
+<section id="silence" class="act" aria-label="Тишина">
+  <div class="wrap">
+    <div class="crumbs" aria-hidden="true">Этот компьютер &nbsp;›&nbsp; Полевые материалы &nbsp;›&nbsp; 2023</div>
+    <h1 class="big">635<small>ГБ</small></h1>
+    <p class="sub">интервью. <span>Ни одного поискового запроса.</span></p>
+    <div class="file-zone">
+      <div class="item" id="s-file" tabindex="0" role="img" aria-label="Файл P1011513.jpeg">
+        <svg class="ico" width="64" height="76" viewBox="0 0 64 76" aria-hidden="true">
+          <path d="M6 2h36l18 18v52a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#2F6FED" stroke-width="2"/>
+          <path d="M42 2v16a2 2 0 0 0 2 2h16" fill="#eaf1fe" stroke="#2F6FED" stroke-width="2"/>
+          <rect x="13" y="32" width="38" height="28" rx="2" fill="#eaf1fe" stroke="#2F6FED" stroke-width="1.6"/>
+          <path d="M16 56l10-12 7 8 5-5 10 9z" fill="#2F6FED" opacity=".75"/>
+          <circle cx="42" cy="40" r="3.4" fill="#2F6FED"/>
+        </svg>
+        <span class="nm">P1011513.jpeg</span>
+      </div>
+      <div class="details" aria-hidden="true">
+        <div><span>Тип</span>Файл «JPEG»</div>
+        <div><span>Размер</span>1,2 ГБ</div>
+        <div><span>Изменён</span>12.08.2021 23:47</div>
+        <div><span>Автор</span>—</div>
+      </div>
+    </div>
+    <div class="note">Это не фотография. Это интервью.</div>
+  </div>
+</section>
+
+<!-- ================= АКТ 2. ДИАГНОЗ ================= -->
+<section id="diagnosis" class="act" aria-label="Диагноз">
+  <p class="lead">Разложите полевую папку по местам.</p>
+  <div class="win">
+    <div class="win-title"><span class="ttl">Полевые материалы</span><span class="win-ctrl" aria-hidden="true"><span>—</span><span>☐</span><span>✕</span></span></div>
+    <div class="addr"><button class="nav" disabled aria-label="Назад">‹</button><div class="path">Этот компьютер › <b>Полевые материалы</b></div></div>
+    <div class="dz-stage" id="dz-stage">
+      <div class="dz-files" id="dz-files"></div>
+      <div class="dz-folders" id="dz-folders"></div>
+      <div class="dz-final" id="dz-final">
+        <div class="item pulse"><span data-folder="88"></span><span class="nm">Новая папка (2)</span></div>
+        <div class="remark">Если вы узнали свою папку — это нормально.</div>
+      </div>
+    </div>
+    <div class="statusbar" id="dz-status">Перетащите файлы в папки. На телефоне: коснитесь файла, затем папки.</div>
+  </div>
+</section>
+
+<!-- ================= АКТ 3. ТУПИК ================= -->
+<section id="deadend" class="act" aria-label="Тупик">
+  <p class="lead">Наведём порядок. Переименуем, разложим, опубликуем.</p>
+  <div class="win">
+    <div class="win-title"><span class="ttl" id="de-title">Новая папка (2)</span><span class="win-ctrl" aria-hidden="true"><span>—</span><span>☐</span><span>✕</span></span></div>
+    <div class="addr"><button class="nav" id="de-back" disabled aria-label="Назад">‹</button><div class="path" id="de-path">Этот компьютер › Полевые материалы › <b>Новая папка (2)</b></div></div>
+    <div class="de-view single" id="de-view"></div>
+    <div class="statusbar" id="de-status">Элементов: 1</div>
+  </div>
+  <p class="final-line" id="de-final">Порядок — это не разрешение. Это только начало.</p>
+</section>
+
+<!-- ================= АКТ 4. МЕХАНИКА ================= -->
+<section id="pipeline" class="act" aria-label="Механика">
+  <p class="lead">Решение — это процедура. Мы расскажем о своём опыте: из чего она состоит.</p>
+  <div class="pl-slots" id="pl-slots"></div>
+  <div class="pl-pool" id="pl-pool"></div>
+  <p class="hint" id="pl-hint">Перетащите шаги в схему в правильном порядке.</p>
+  <p class="final-line" id="pl-final">Это не продукт. Это метод, который можно повторить.</p>
+</section>
+
+<!-- ================= АКТ 5. КАРТОЧКА ================= -->
+<section id="card" class="act" aria-label="Карточка">
+  <p class="lead">Соберите карточку интервью. Для тренировки — персонажи из мультика.</p>
+  <div class="cd-grid">
+    <div class="cd-stack">
+      <div class="win-title"><span class="ttl">Входящие файлы</span></div>
+      <div class="cd-list" id="cd-list"></div>
+    </div>
+    <div>
+      <div class="form1c" id="cd-form">
+        <div class="f-head"><span class="star">☆</span><span class="ttl" id="cd-ttl">Карточка интервью № 23-1</span></div>
+        <div class="f-tool">
+          <span class="chip">Записать и закрыть</span><span class="chip">Записать</span>
+          <label class="f-anon" id="cd-anon"><input type="checkbox" id="cd-anon-cb"> Анонимизировать</label>
+        </div>
+        <div class="f-body">
+          <div class="f-slot" data-slot="audio"><label>Аудио</label><div class="f-drop">Перетащите аудиофайл (.m4a)</div></div>
+          <div class="f-slot" data-slot="text"><label>Транскрипт</label><div class="f-drop">Перетащите расшифровку (.txt)</div></div>
+          <div class="f-slot" data-slot="meta"><label>Метаданные</label><div class="f-drop">Перетащите согласие (.pdf)</div></div>
+          <div class="f-slot" data-slot="img"><label>Сопроводительные материалы</label><div class="f-drop">Перетащите фото (.jpg)</div></div>
+        </div>
+        <div class="f-status" id="cd-status">Выберите персонажа и перетащите его файлы в слоты.</div>
+      </div>
+      <div class="saved-row" id="cd-saved"><span class="ok">✓</span><div><div>Карточка интервью № 23-1 — записана</div><div class="meta2" id="cd-saved-meta"></div></div><button class="btn" id="cd-reopen">Открыть</button></div>
+    </div>
+  </div>
+  <p class="final-line" id="cd-final">Одна карточка. Три типа данных. Один уровень доступа.</p>
+</section>
+
+<!-- ================= АКТ 6. ЧЕСТНОСТЬ ================= -->
+<section id="honesty" class="act" aria-label="Честность">
+  <p class="lead">Как не стать пиратом. Анонимизация не заменяет согласия — она лишь снижает риск.</p>
+  <div class="hn-box">
+    <div class="hn-who">Карточка интервью № 23-1 · Джон Сильвер</div>
+    <div class="hn-row">
+      <button class="hn-status" id="hn-status" aria-expanded="false" aria-controls="hn-list">
+        <span class="lbl">Согласие:</span> <b>запрошено</b><span class="arr">▸</span>
+      </button>
+      <div class="hn-sign"><span>Подпись</span><span>&nbsp;</span></div>
+    </div>
+    <div class="hn-list" id="hn-list"><div class="hn-head"><span>Имя</span><span>Тип</span></div></div>
+    <div class="hn-prev" id="hn-prev" aria-live="polite"></div>
+  </div>
+  <p class="final-line" id="hn-final">Анонимизация не заменяет согласие. Согласие — отдельная процедура.</p>
+</section>
+
+<!-- ================= АКТ 7. СУНДУК ================= -->
+<section id="chest" class="act" aria-label="Сундук сокровищ">
+  <p class="lead">Сундук закрыт. Код — из трёх частей. Мы не пираты, но код придётся подобрать.</p>
+  <div class="ch-grid">
+    <button class="item ch-hint ch-h1" data-hint="0"></button>
+    <button class="item ch-hint ch-h2" data-hint="1"></button>
+    <button class="item ch-hint ch-h3" data-hint="2"></button>
+    <div class="ch-center" id="ch-center">
+      <svg class="ch-svg" viewBox="0 0 260 200" aria-label="Сундук с кодовым замком" role="img">
+        <defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B949"/><stop offset="1" stop-color="#D29F2E"/></linearGradient></defs>
+        <rect x="34" y="80" width="192" height="12" fill="#3b3326" opacity=".8"/>
+        <path d="M30 86h200v96a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z" fill="url(#wd)" stroke="#a87a1c" stroke-width="2"/>
+        <rect x="52" y="86" width="14" height="102" fill="#9aa0a8" opacity=".55"/>
+        <rect x="194" y="86" width="14" height="102" fill="#9aa0a8" opacity=".55"/>
+        <g class="ch-lid">
+          <path d="M30 86V62a6 6 0 0 1 6-6h62l12 10h114a6 6 0 0 1 6 6v14z" fill="#F0C65C" stroke="#a87a1c" stroke-width="2"/>
+          <rect x="52" y="60" width="14" height="26" fill="#9aa0a8" opacity=".55"/>
+          <rect x="194" y="66" width="14" height="20" fill="#9aa0a8" opacity=".55"/>
+        </g>
+        <g class="ch-lock">
+          <path d="M118 96v-10a12 12 0 0 1 24 0v10" fill="none" stroke="#555" stroke-width="5"/>
+          <rect x="110" y="96" width="40" height="34" rx="4" fill="#2F6FED"/>
+          <circle cx="130" cy="110" r="4" fill="#fff"/><rect x="128.5" y="112" width="3" height="9" fill="#fff"/>
+        </g>
+      </svg>
+      <div class="ch-code" id="ch-code">
+        <label class="sr" for="c1">Часть кода 1</label><input id="c1" maxlength="4" autocomplete="off" spellcheck="false">
+        <span class="dash">–</span>
+        <label class="sr" for="c2">Часть кода 2</label><input id="c2" maxlength="4" autocomplete="off" spellcheck="false">
+        <span class="dash">–</span>
+        <label class="sr" for="c3">Часть кода 3</label><input id="c3" maxlength="4" autocomplete="off" spellcheck="false">
+        <button class="btn primary" id="ch-open">Открыть</button>
+      </div>
+      <div class="ch-msg" id="ch-msg">Подсказки — в файлах вокруг сундука.</div>
+    </div>
+  </div>
+  <div class="ch-inside win" id="ch-inside">
+    <div class="win-title"><span class="ttl">Сундук</span></div>
+    <div class="addr"><button class="nav" disabled aria-label="Назад">‹</button><div class="path">Остров › <b>Сундук</b></div></div>
+    <div class="ch-in-body">
+      <div class="ch-note"><span class="spot" aria-hidden="true"></span><span class="fn">записка.txt</span>Здесь был Джон Сильвер.<br>Пакет будет готов в марте.</div>
+      <a class="item ch-xlsx" href="Шаблон_метаданных.xlsx" download id="ch-xlsx"></a>
+    </div>
+    <div class="statusbar">Элементов: 2</div>
+  </div>
+  <p class="final-line" id="ch-final">Всё открыто. Ссылка на репозиторий — там же.</p>
+</section>
+
+<footer>Проект подготовки полевых интервью к публикации · Учебный пример на материале «Острова сокровищ» · Контакт: будет указан</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tip" id="tip"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- иконки ---------- */
+var TYPES={m4a:"audio",wav:"audio",mp3:"audio",mov:"video",mp4:"video",jpg:"img",jpeg:"img",png:"img",pdf:"pdf",docx:"doc",doc:"doc",txt:"txt",xlsx:"xls"};
+var TCOL={audio:"#7a5af8",video:"#e0567a",img:"#2F6FED",pdf:"#D9534F",doc:"#2b579a",txt:"#6b6f76",xls:"#1f7a46"};
+function extOf(n){var m=/\.([a-z0-9]+)$/i.exec(n);return m?m[1].toLowerCase():""}
+function fileIcon(name,size){
+  size=size||32;var ext=extOf(name),t=TYPES[ext]||"txt",c=TCOL[t];var w=size,h=Math.round(size*1.2);
+  var glyph="";
+  if(t==="audio")glyph='<path d="M11 22v-6M14 24v-10M17 21v-4M20 23v-8M23 20v-2" stroke="'+c+'" stroke-width="1.6" stroke-linecap="round"/>';
+  else if(t==="video")glyph='<path d="M13 15l9 4.5-9 4.5z" fill="'+c+'"/>';
+  else if(t==="img")glyph='<rect x="9" y="14" width="16" height="12" rx="1" fill="none" stroke="'+c+'" stroke-width="1.3"/><path d="M10 25l5-6 3 4 2-2 4 4z" fill="'+c+'"/>';
+  else if(t==="xls")glyph='<rect x="9" y="14" width="16" height="12" fill="none" stroke="'+c+'" stroke-width="1.2"/><path d="M9 18h16M9 22h16M15 14v12" stroke="'+c+'" stroke-width="1"/>';
+  else glyph='<path d="M10 15h14M10 18.5h14M10 22h10" stroke="'+c+'" stroke-width="1.3" stroke-linecap="round"/>';
+  var lab=(t==="pdf"||t==="doc"||t==="xls")?'<rect x="4" y="27" width="20" height="8" rx="1" fill="'+c+'"/><text x="14" y="33.2" font-size="5.6" font-family="Segoe UI,Arial" font-weight="700" fill="#fff" text-anchor="middle">'+ext.toUpperCase().slice(0,4)+'</text>':'';
+  return '<svg class="ico" width="'+w+'" height="'+h+'" viewBox="0 0 34 40" aria-hidden="true"><path d="M5 1.5h17l8 8V37a1.5 1.5 0 0 1-1.5 1.5h-23A1.5 1.5 0 0 1 4 37V3a1.5 1.5 0 0 1 1-1.5z" fill="#fff" stroke="#9aa3ad"/><path d="M22 1.5V8a1.5 1.5 0 0 0 1.5 1.5H30" fill="#f2f4f7" stroke="#9aa3ad"/>'+glyph+lab+'</svg>';
+}
+function folderIcon(size,locked){
+  size=size||56;var h=Math.round(size*.8);
+  return '<svg class="ico" width="'+size+'" height="'+h+'" viewBox="0 0 60 48" aria-hidden="true"><path d="M3 8a3 3 0 0 1 3-3h15l5 5h28a3 3 0 0 1 3 3v4H3z" fill="#D29F2E"/><path d="M3 15h54v27a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#E9B949"/><path d="M3 15h54v3H3z" fill="#F4CD6A"/>'+(locked?'<rect x="24" y="26" width="12" height="10" rx="1.5" fill="#2F6FED"/><path d="M26.5 26v-3a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="#2F6FED" stroke-width="1.8"/>':'')+'</svg>';
+}
+$$("[data-folder]").forEach(function(s){s.outerHTML=folderIcon(+s.getAttribute("data-folder"))});
+var ERR_ICO='<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="flex:none"><circle cx="17" cy="17" r="15" fill="#e81123"/><path d="M11.5 11.5l11 11M22.5 11.5l-11 11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
+var Q_ICO='<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="flex:none"><circle cx="17" cy="17" r="15" fill="#2F6FED"/><text x="17" y="23.5" font-size="18" font-family="Segoe UI,Arial" font-weight="700" fill="#fff" text-anchor="middle">?</text></svg>';
+var INFO_ICO='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="9" fill="#f0ad4e"/><path d="M10 5v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.5" r="1.2" fill="#fff"/></svg>';
+
+/* ---------- диалоги ---------- */
+function dialog(o){
+  // o: {title, icon, text, sub, buttons:[{label, primary, value}], cls, bodyHtml}
+  return new Promise(function(res){
+    var ov=el("div","overlay");
+    var d=el("div","dlg "+(o.cls||""));d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",o.title);
+    d.innerHTML='<div class="dlg-title"><span class="ttl">'+esc(o.title)+'</span><button class="dlg-x" aria-label="Закрыть">✕</button></div>'+(o.menu||"")+
+      (o.bodyHtml?'<div class="dlg-body">'+o.bodyHtml+'</div>':'<div class="dlg-body">'+(o.icon||"")+'<div><p>'+o.text+'</p>'+(o.sub?'<p class="sub">'+o.sub+'</p>':'')+'</div></div>')+
+      '<div class="dlg-btns"></div>';
+    var bb=$(".dlg-btns",d);
+    (o.buttons||[{label:"ОК",primary:true,value:true}]).forEach(function(b){var x=el("button","btn"+(b.primary?" primary":""),esc(b.label));x.onclick=function(){close(b.value)};bb.appendChild(x)});
+    ov.appendChild(d);document.body.appendChild(ov);
+    var prev=document.activeElement;
+    requestAnimationFrame(function(){ov.classList.add("show");var p=$(".btn.primary",d)||$(".btn",d);p&&p.focus()});
+    $(".dlg-x",d).onclick=function(){close(o.cancelValue!==undefined?o.cancelValue:false)};
+    ov.addEventListener("keydown",function(e){if(e.key==="Escape")close(o.cancelValue!==undefined?o.cancelValue:false)});
+    var done=false;
+    function close(v){if(done)return;done=true;ov.classList.remove("show");setTimeout(function(){ov.remove();prev&&prev.focus&&prev.focus();res(v)},220)}
+  });
+}
+function toast(title,text,ms){
+  var t=el("div","toast",INFO_ICO+'<div><b>'+esc(title)+'</b>'+esc(text)+'</div>');
+  $("#toasts").appendChild(t);requestAnimationFrame(function(){t.classList.add("show")});
+  setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove()},260)},ms||2000);
+}
+
+/* ---------- универсальное перетаскивание (мышь + touch) ---------- */
+function draggable(node,o){
+  // o.getDrop(x,y) -> target|null ; o.accept(target) -> bool ; o.onTap() ; o.onHover(target)
+  node.addEventListener("pointerdown",function(e){
+    if(e.button!==0)return;
+    if(o.enabled&&!o.enabled())return;
+    var sx=e.clientX,sy=e.clientY,ghost=null,started=false,hot=null,r;
+    var pid=e.pointerId;
+    function move(ev){
+      if(ev.pointerId!==pid)return;
+      var dx=ev.clientX-sx,dy=ev.clientY-sy;
+      if(!started){
+        if(Math.abs(dx)+Math.abs(dy)<6)return;
+        started=true;r=node.getBoundingClientRect();
+        ghost=node.cloneNode(true);ghost.classList.add("ghost");ghost.style.width=r.width+"px";ghost.style.left=r.left+"px";ghost.style.top=r.top+"px";ghost.style.margin="0";ghost.style.transform="none";
+        document.body.appendChild(ghost);node.classList.add("drag-src");o.onStart&&o.onStart();
+      }
+      ev.preventDefault();
+      ghost.style.left=(r.left+dx)+"px";ghost.style.top=(r.top+dy)+"px";
+      var t=o.getDrop(ev.clientX,ev.clientY);
+      if(t!==hot){hot&&hot.classList.remove("drop-hot");hot=t;hot&&hot.classList.add("drop-hot")}
+    }
+    function up(ev){
+      if(ev.pointerId!==pid)return;
+      window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
+      if(!started){o.onTap&&o.onTap();return}
+      hot&&hot.classList.remove("drop-hot");
+      var t=ev.type==="pointercancel"?null:o.getDrop(ev.clientX,ev.clientY);
+      var ok=t&&o.accept(t);
+      node.classList.remove("drag-src");
+      if(ok){ghost.remove()}
+      else{var rr=node.isConnected?node.getBoundingClientRect():r;ghost.classList.add("back");ghost.style.left=rr.left+"px";ghost.style.top=rr.top+"px";setTimeout(function(){ghost.remove()},210)}
+      o.onEnd&&o.onEnd(!!ok);
+    }
+    window.addEventListener("pointermove",move,{passive:false});window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
+  });
+}
+function dropAt(x,y,sel){var e=document.elementFromPoint(x,y);return e?e.closest(sel):null}
+function onVisible(node,cb,th){
+  if(!("IntersectionObserver" in window)){cb();return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.disconnect();cb()}})},{threshold:th||.4});io.observe(node);
+}
+var isTouch=window.matchMedia&&window.matchMedia("(hover: none)").matches;
+
+/* ================= АКТ 1 ================= */
+(function(){
+  var f=$("#s-file");
+  function open(){dialog({title:"Фотографии",icon:ERR_ICO,text:"Не удалось открыть файл.",sub:"Формат не поддерживается. P1011513.jpeg"})}
+  f.addEventListener("click",open);
+  f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+})();
+
+/* ================= АКТ 2. ДИАГНОЗ ================= */
+(function(){
+  var NAMES=["P1011513.jpeg","2021_08_12.m4a","Новый документ (3).docx","Scan_001.pdf","IMG_2045.MOV","Silver_бормотание_финал.m4a","Jim_и_карта_острова.jpg","Согласие_Сильвер_НЕТ.pdf","доктор_Ливси_интервью_2.mp3","Бен_Ганн_три_года_на_острове.wav","попугай_крик_фон.mp3","карта_клад_финал_2_испр.jpg","Смоллетт_капитан_отказ.txt","черновик_согласия_v3_последний.docx","0001.jpg","0002.jpg","Финальная_версия_ТОЧНО_ФИНАЛ.pdf","аудио_без_названия_11.m4a","Копия_интервью_Джим.m4a","интервью_Джим_копия_2.m4a"];
+  var FOLDERS=["Аудио","Видео","Тексты","Согласия","Сопроводительные материалы"];
+  var stage=$("#dz-stage"),area=$("#dz-files"),fRow=$("#dz-folders"),fin=$("#dz-final"),status=$("#dz-status");
+  var folders=FOLDERS.map(function(n){var d=el("div","item dz-folder",folderIcon(52)+'<span class="nm">'+n+'</span><span class="cnt"></span>');d.dataset.n=0;fRow.appendChild(d);return d});
+  var files=[],slots=[],spawnIdx=0,running=false,collapsed=false,lastAct=0,startT=0,sel=null,raf=0,timer=0,sorted=0;
+  function buildSlots(){
+    var W=area.clientWidth,H=area.clientHeight,fw=W<700?122:148,fh=W<700?40:42;
+    var cols=Math.max(2,Math.floor((W-16)/fw)),rows=Math.max(3,Math.floor((H-10)/fh));
+    var padX=(W-cols*fw)/2;slots=[];
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)slots.push({x:padX+c*fw+(r%2?fw*.18:0)*(c<cols-1?1:0),y:H-(r+1)*fh,used:false,row:r});
+  }
+  function freeSlot(){
+    // заполняем снизу вверх, случайно внутри нижнего свободного ряда
+    var free=slots.filter(function(s){return !s.used});if(!free.length)return null;
+    var minRow=Math.min.apply(null,free.map(function(s){return s.row}));
+    var cand=free.filter(function(s){return s.row<=minRow+1});return cand[Math.floor(Math.random()*cand.length)];
+  }
+  function spawn(){
+    if(collapsed)return;
+    var s=freeSlot();if(!s){collapse();return}
+    s.used=true;
+    var base=NAMES[spawnIdx%NAMES.length],cyc=Math.floor(spawnIdx/NAMES.length);spawnIdx++;
+    var name=cyc===0?base:base.replace(/(\.[^.]+)$/," ("+(cyc+1)+")$1");
+    var d=el("div","dz-file",fileIcon(name,20)+'<span class="t">'+esc(name)+'</span>');d.title=name;
+    var f={el:d,slot:s,x:s.x+(Math.random()*10-5),y:-50,ty:s.y+(Math.random()*6-3),v:38+Math.random()*24,rot:(Math.random()*8-4),name:name,drag:false};
+    d.style.transform="translate("+f.x+"px,"+f.y+"px) rotate("+f.rot+"deg)";
+    area.appendChild(d);files.push(f);
+    draggable(d,{
+      enabled:function(){return !collapsed},
+      getDrop:function(x,y){return dropAt(x,y,".dz-folder")},
+      accept:function(t){put(f,t);return true},
+      onStart:function(){f.drag=true;lastAct=performance.now()},
+      onEnd:function(){f.drag=false;lastAct=performance.now()},
+      onTap:function(){if(collapsed)return;lastAct=performance.now();if(sel)sel.el.classList.remove("sel");sel=(sel===f)?null:f;if(sel)d.classList.add("sel")}
+    });
+    var p=Math.min(1,(performance.now()-startT)/14000);
+    timer=setTimeout(spawn,1000-780*p);
+  }
+  function put(f,folder){
+    f.slot.used=false;f.el.remove();files.splice(files.indexOf(f),1);if(sel===f)sel=null;
+    folder.dataset.n=+folder.dataset.n+1;$(".cnt",folder).textContent=folder.dataset.n+" элем.";
+    folder.classList.remove("bump");void folder.offsetWidth;folder.classList.add("bump");sorted++;lastAct=performance.now();
+    status.textContent="Разложено: "+sorted+". В очереди: "+files.length+".";
+  }
+  folders.forEach(function(fd){fd.addEventListener("click",function(){if(sel&&!collapsed){var s=sel;s.el.classList.remove("sel");put(s,fd)}})});
+  function tick(t){
+    if(collapsed)return;
+    var dt=Math.min(.05,(t-(tick.p||t))/1000);tick.p=t;
+    files.forEach(function(f){if(!f.drag&&f.y<f.ty){f.y=Math.min(f.ty,f.y+f.v*dt);f.el.style.transform="translate("+f.x+"px,"+f.y+"px) rotate("+f.rot*(f.y<f.ty?1:.4)+"deg)"}});
+    if(t-lastAct>9000&&t-startT>9000)collapse();
+    if(!slots.some(function(s){return !s.used})&&files.every(function(f){return f.y>=f.ty}))collapse();
+    raf=requestAnimationFrame(tick);
+  }
+  function collapse(){
+    if(collapsed)return;collapsed=true;clearTimeout(timer);cancelAnimationFrame(raf);
+    status.textContent="Перемещение элементов в «Новая папка (2)»…";
+    var sr=stage.getBoundingClientRect(),cx=sr.left+sr.width/2,cy=sr.top+sr.height/2-20;
+    folders.forEach(function(fd){var r=fd.getBoundingClientRect();fd.style.transform="translate("+(cx-(r.left+r.width/2))+"px,"+(cy-(r.top+r.height/2))+"px) scale(.5)";fd.style.opacity="0"});
+    var ar=area.getBoundingClientRect();
+    files.forEach(function(f,i){
+      var d=f.el;d.style.transition="transform .7s cubic-bezier(.6,0,.4,1) "+(i*18)+"ms, opacity .7s ease "+(i*18)+"ms";
+      var tx=cx-ar.left-70,ty=cy-ar.top-14;
+      requestAnimationFrame(function(){d.style.transform="translate("+tx+"px,"+ty+"px) scale(.15)";d.style.opacity="0"});
+    });
+    setTimeout(function(){fRow.style.opacity="0";fin.classList.add("show");status.textContent="Элементов: 1"},700+files.length*18);
+  }
+  function start(){if(running)return;running=true;buildSlots();startT=lastAct=performance.now();spawn();raf=requestAnimationFrame(tick)}
+  onVisible(stage,start,.45);
+})();
+
+/* ================= АКТ 3. ТУПИК ================= */
+(function(){
+  var view=$("#de-view"),back=$("#de-back"),path=$("#de-path"),title=$("#de-title"),status=$("#de-status"),fin=$("#de-final");
+  var renamed=false,renaming=false,stack=[],toastI=0,shownFinal=false;
+  var ROOT="Каталог экспедиции";
+  var SUB={
+    "Интервью":["Bristol_23_1.m4a","Bristol_23_2.m4a","Island_23_1.wav","Island_23_2.wav"],
+    "Согласия":["Bristol_23_1.pdf","Bristol_23_2.pdf","Island_23_1.pdf","Island_23_2.pdf"],
+    "Расшифровки":["Bristol_23_1.txt","Bristol_23_2.txt","Island_23_1.txt","Island_23_2.txt"],
+    "Сопроводительные материалы":["Bristol_23_1.jpg","Bristol_23_2.jpg","Island_23_1.jpg","Island_23_2.jpg"]
+  };
+  var OFF={"Island_23_2":1,"Bristol_23_2.pdf":1,"Island_23_1.jpg":1};
+  function isOff(n){return OFF[n]||OFF[n.replace(/\.[^.]+$/,"")]}
+  var REASON={audio:"Файл содержит биометрические данные респондента.",pdf:"Файл содержит персональные данные.",img:"Файл является объектом защиты авторских прав.",txt:"Файл содержит персональные и конфиденциальные сведения."};
+  var TOASTS=[["OneDrive","Потеряна связь с облаком."],["Общий доступ","Удалённый пользователь заблокировал доступ к файлу."]];
+  function setPath(parts){path.innerHTML="Этот компьютер › Полевые материалы › "+parts.map(function(p,i){return i===parts.length-1?"<b>"+esc(p)+"</b>":esc(p)}).join(" › ");title.textContent=parts[parts.length-1];back.disabled=parts.length<2}
+  function swap(fn){view.classList.add("enter");setTimeout(function(){fn();requestAnimationFrame(function(){view.classList.remove("enter")})},200)}
+  function renderStart(){
+    view.className="de-view single";view.innerHTML="";
+    var it=el("div","item",folderIcon(72)+'<span class="nm" id="de-nm">Новая папка (2)</span>');it.tabIndex=0;it.id="de-root";view.appendChild(it);
+    it.addEventListener("dblclick",tryOpen);it.addEventListener("click",function(){if(!renamed){doRename();return}if(isTouch)tryOpen()});
+    it.addEventListener("keydown",function(e){if(e.key==="Enter")tryOpen()});
+  }
+  function doRename(){
+    if(renaming||renamed)return;renaming=true;
+    var nm=$("#de-nm");nm.innerHTML='<span class="de-sel">Новая папка (2)</span>';
+    setTimeout(function(){
+      var inp=el("input","de-rename");inp.value="";inp.setAttribute("aria-label","Имя папки");nm.innerHTML="";nm.appendChild(inp);
+      var i=0;var iv=setInterval(function(){inp.value=ROOT.slice(0,++i);if(i>=ROOT.length){clearInterval(iv);setTimeout(function(){nm.textContent=ROOT;renamed=true;renaming=false;title.textContent=ROOT;setPath([ROOT]);back.disabled=true;status.textContent=isTouch?"Коснитесь папки, чтобы открыть":"Дважды щёлкните, чтобы открыть"},450)}},70);
+    },700);
+  }
+  function tryOpen(){if(!renamed){doRename();return}openRoot(true)}
+  function openRoot(push){
+    swap(function(){
+      stack=[ROOT];setPath([ROOT]);view.className="de-view";view.innerHTML="";
+      Object.keys(SUB).forEach(function(k){var it=el("button","item",folderIcon(56)+'<span class="nm">'+k+'</span>');it.addEventListener(isTouch?"click":"dblclick",function(){openSub(k)});it.addEventListener("keydown",function(e){if(e.key==="Enter")openSub(k)});view.appendChild(it)});
+      var x=el("button","item",fileIcon("Список интервью.xlsx",42)+'<span class="nm">Список интервью.xlsx</span>');x.addEventListener(isTouch?"click":"dblclick",openTable);x.addEventListener("keydown",function(e){if(e.key==="Enter")openTable()});view.appendChild(x);
+      status.textContent="Элементов: 5";
+    });
+  }
+  function openTable(){
+    var rows=["Bristol_23_1","Bristol_23_2","Island_23_1","Island_23_2"].map(function(id,i){var off=id==="Island_23_2";return'<tr><td'+(off?' class="off"':'')+'>'+id+'</td><td>'+(i<2?"Бристоль":"Остров")+'</td><td>1750</td><td>'+(off?"нет связи":"есть")+'</td></tr>'}).join("");
+    dialog({title:"Список интервью.xlsx — только чтение",bodyHtml:'<div style="overflow:auto;width:100%"><table class="tbl"><tr><th>ID</th><th>Место</th><th>Год</th><th>Файлы</th></tr>'+rows+'</table></div>'});
+  }
+  function openSub(k){
+    swap(function(){
+      stack=[ROOT,k];setPath([ROOT,k]);view.className="de-view";view.innerHTML="";
+      SUB[k].forEach(function(n){
+        var off=isOff(n);var it=el("button","item"+(off?" off":""),fileIcon(n,40)+'<span class="nm">'+n+'</span>');
+        if(off)it.setAttribute("aria-disabled","true");
+        it.addEventListener("click",function(){off?grey():publish(n)});view.appendChild(it);
+      });
+      status.textContent="Элементов: "+SUB[k].length+" · недоступно: "+SUB[k].filter(isOff).length;
+    });
+  }
+  function grey(){var t=TOASTS[toastI++%2];toast(t[0],t[1],2000)}
+  function publish(n){
+    dialog({title:"Подтвердить публикацию",icon:Q_ICO,text:"Опубликовать файл «"+esc(n)+"» в открытом доступе?",buttons:[{label:"Да",primary:true,value:true},{label:"Отмена",value:false}]}).then(function(yes){
+      if(!yes)return;
+      var t=TYPES[extOf(n)];var r=REASON[t==="audio"?"audio":t==="pdf"?"pdf":t==="img"?"img":"txt"];
+      dialog({title:"Публикация запрещена",icon:ERR_ICO,text:"Публикация запрещена.",sub:r}).then(function(){if(!shownFinal){shownFinal=true;fin.classList.add("show")}});
+    });
+  }
+  back.addEventListener("click",function(){if(stack.length>1)openRoot();else if(stack.length===1){swap(function(){stack=[];renderStart();$("#de-nm").textContent=ROOT;setPath([ROOT]);status.textContent="Элементов: 1"})}});
+  renderStart();
+  onVisible(view,function(){setTimeout(doRename,600)},.6);
+})();
+
+/* ================= АКТ 4. МЕХАНИКА ================= */
+(function(){
+  var ICON={
+    tr:'<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="7" y="2" width="6" height="11" rx="3" fill="none" stroke="#2F6FED" stroke-width="1.6"/><path d="M4 10a6 6 0 0 0 12 0M10 16v4" stroke="#2F6FED" stroke-width="1.6" fill="none"/><path d="M15 18h6M15 15h5" stroke="#2F6FED" stroke-width="1.4"/></svg>',
+    di:'<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 3h10v7H6l-3 3v-3H2z" fill="none" stroke="#2F6FED" stroke-width="1.5"/><path d="M20 9H10v7h6l3 3v-3h1z" fill="#eaf1fe" stroke="#2F6FED" stroke-width="1.5"/></svg>',
+    fa:'<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 15v-2M5 17v-6M8 15v-2M11 18v-8M14 16v-4M17 15v-2M20 17v-6" stroke="#2F6FED" stroke-width="1.5" stroke-linecap="round"/><path d="M3 5h4M9 5h3M14 5h5" stroke="#333" stroke-width="2"/><path d="M5 6v3M10.5 6v3M16.5 6v3" stroke="#2F6FED" stroke-width="1" stroke-dasharray="1 1"/></svg>',
+    ner:'<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="4" width="18" height="14" rx="1" fill="none" stroke="#2F6FED" stroke-width="1.5"/><rect x="5" y="8" width="6" height="2.5" fill="#2F6FED"/><path d="M12 9.2h5M5 13.5h4" stroke="#999" stroke-width="1.4"/><rect x="10" y="12.3" width="7" height="2.5" fill="#f0ad4e"/></svg>',
+    an:'<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V5z" fill="#eaf1fe" stroke="#2F6FED" stroke-width="1.6"/><rect x="8" y="10" width="6" height="5" rx="1" fill="#2F6FED"/><path d="M9 10V8.5a2 2 0 0 1 4 0V10" stroke="#2F6FED" stroke-width="1.4" fill="none"/></svg>'
+  };
+  var STEPS=[
+    {k:"tr",t:"Транскрибация",d:"Аудио становится текстом, с которым можно работать.",x:"Whisper, локально, без облака."},
+    {k:"di",t:"Диаризация",d:"Видно, где говорит интервьюер, а где — информант.",x:"Разделение реплик интервьюера и информанта."},
+    {k:"fa",t:"Forced alignment",d:"Каждое слово привязано к своему месту в записи.",x:"Привязка текста к таймкодам."},
+    {k:"ner",t:"NER",d:"Имена, места и даты извлекаются из текста.",x:"Определяем имена, топонимы, даты."},
+    {k:"an",t:"Анонимизация",d:"Персональные данные закрыты в тексте и в голосе. Без этого публикация запрещена.",x:"Плейсхолдеры в тексте, маскирование голоса."}
+  ];
+  var slotsEl=$("#pl-slots"),pool=$("#pl-pool"),hint=$("#pl-hint"),fin=$("#pl-final"),done=false,placed=0;
+  var slots=STEPS.map(function(_,i){var s=el("div","pl-slot",'<span class="num">'+(i+1)+'</span>');s.dataset.i=i;slotsEl.appendChild(s);return s});
+  var order=STEPS.map(function(_,i){return i});
+  do{for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}}while(order.every(function(v,i){return v===i})||order[0]===0);
+  order.forEach(function(idx){
+    var s=STEPS[idx];
+    var c=el("div","pl-card"+(s.k==="an"?" anon":""),'<h3>'+ICON[s.k]+'<span>'+s.t+'</span>'+(s.k==="an"?'<span class="lock" title="Обязательный шаг">🔒︎</span>':'')+'</h3><p>'+s.d+'</p><div class="pl-detail">'+s.x+'</div><span class="pl-chev">Подробнее ▾</span><button class="mv" type="button">В схему ↓</button>');
+    if(s.k==="an")$(".lock",c).innerHTML='<svg width="14" height="14" viewBox="0 0 14 14" aria-label="Обязательный шаг"><rect x="2.5" y="6" width="9" height="7" rx="1" fill="#2F6FED"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#2F6FED" stroke-width="1.5" fill="none"/></svg>';
+    c.dataset.i=idx;pool.appendChild(c);
+    draggable(c,{
+      enabled:function(){return !c.classList.contains("locked")},
+      getDrop:function(x,y){var s=dropAt(x,y,".pl-slot");return s&&!s.classList.contains("filled")?s:null},
+      accept:function(sl){if(+sl.dataset.i===idx){place(c,sl);return true}wrong(sl,c);return false},
+      onTap:function(){if(done&&c.classList.contains("locked"))c.classList.toggle("open")}
+    });
+    $(".mv",c).addEventListener("pointerdown",function(e){e.stopPropagation()});
+    $(".mv",c).addEventListener("click",function(e){e.stopPropagation();var next=slots.filter(function(s){return !s.classList.contains("filled")})[0];if(!next)return;if(+next.dataset.i===idx)place(c,next);else wrong(next,c)});
+    c.addEventListener("keydown",function(e){if(e.key==="Enter"&&done)c.classList.toggle("open")});
+  });
+  function wrong(sl,c){sl.classList.add("wrong");setTimeout(function(){sl.classList.remove("wrong")},450);c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");hint.textContent="Не на своём месте. Подумайте, что нужно сделать раньше."}
+  function place(c,sl){
+    c.classList.add("locked");c.classList.remove("shake");sl.appendChild(c);sl.classList.add("filled");placed++;
+    hint.textContent="Шаг на месте: "+placed+" из 5.";
+    if(placed===5){done=true;setTimeout(function(){slotsEl.classList.add("pl-done");pool.style.display="none";hint.textContent="Нажмите на шаг, чтобы раскрыть подробности.";slots.forEach(function(s){$(".pl-card",s).tabIndex=0});fin.classList.add("show")},250)}
+  }
+})();
+
+/* ================= АКТ 5. КАРТОЧКА ================= */
+(function(){
+  var CH={
+    Jim:{n:"Джим Хокинс",tip:"Джим Хокинс, 12 лет, юнга",tr:"[Джим Хокинс] — Я видел, как он… Я не хотел, но он заставил. [Джон Сильвер] сказал: „Молчи, юнга, и получишь свою долю“. Я молчал. Но теперь я здесь.",place:"Бристоль",col:"доктор Ливси",consent:true,photo:"Портрет Джима на фоне корабля",dur:"12:43"},
+    Livesey:{n:"Доктор Ливси",tip:"Доктор Ливси, 45 лет, врач и судья",tr:"[Доктор Ливси] — Я, как врач, могу сказать: [Джим Хокинс] здоров, но напуган. А как судья — добавлю: [Джон Сильвер] должен быть повешен. Но сначала — архив.",place:"Бристоль",col:"Джим Хокинс",consent:true,photo:"Портрет Ливси с трубкой",dur:"18:05"},
+    Silver:{n:"Джон Сильвер",tip:"Джон Сильвер, 50 лет, кок и пират",tr:"[Джон Сильвер] — Я не пират, я моряк. А что до [Джим Хокинс] — так он сам пришёл. И [доктор Ливси] пусть не судит. Я человек простой: сказал — сделал.",place:"Остров",col:"Бен Ганн",consent:false,photo:"Портрет Сильвера с попугаем",dur:"09:12"},
+    Gunn:{n:"Бен Ганн",tip:"Бен Ганн, 40 лет, бывший пират",tr:"[Бен Ганн] — Я три года на острове. [Джон Сильвер] меня бросил. А [Джим Хокинс] — хороший мальчик. Я ему показал, где клад. Только не говорите [доктор Ливси] — он строгий.",place:"Остров",col:"Джим Хокинс",consent:true,photo:"Портрет Бена в лохмотьях",dur:"21:30"}
+  };
+  var SLOT_OF={m4a:"audio",txt:"text",pdf:"meta",jpg:"img"};
+  var list=$("#cd-list"),form=$("#cd-form"),status=$("#cd-status"),anonL=$("#cd-anon"),cb=$("#cd-anon-cb"),tip=$("#tip"),fin=$("#cd-final"),saved=$("#cd-saved");
+  var state={who:null,files:{},anon:false,closed:false},sel=null;
+  var fileEls=[];
+  Object.keys(CH).forEach(function(k){
+    list.appendChild(el("div","cd-group",esc(CH[k].n.split(" ").pop())));
+    ["m4a","txt","pdf","jpg"].forEach(function(ext){
+      var name=k+"_1."+ext;var b=el("div","cd-file",fileIcon(name,18)+'<span>'+name+'</span>');b.tabIndex=0;b.dataset.who=k;b.dataset.ext=ext;b.setAttribute("aria-label",name+" — "+CH[k].tip);
+      list.appendChild(b);fileEls.push(b);
+      b.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")showTip(b,CH[k].tip)});
+      b.addEventListener("pointerleave",hideTip);
+      b.addEventListener("focus",function(){showTip(b,CH[k].tip)});b.addEventListener("blur",hideTip);
+      draggable(b,{
+        enabled:function(){return !state.closed},
+        onStart:hideTip,
+        getDrop:function(x,y){return dropAt(x,y,".f-slot")},
+        accept:function(sl){return drop(k,ext,sl)},
+        onTap:function(){if(state.closed)return;fileEls.forEach(function(f){f.classList.remove("sel")});if(sel===b){sel=null;hideTip();return}sel=b;b.classList.add("sel");showTip(b,CH[k].tip);status.textContent="Выбран "+name+". Коснитесь нужного слота карточки."}
+      });
+      b.addEventListener("keydown",function(e){if(e.key==="Enter"){var sl=$('.f-slot[data-slot="'+SLOT_OF[ext]+'"]');drop(k,ext,sl)}});
+    });
+  });
+  $$(".f-slot").forEach(function(sl){sl.addEventListener("click",function(e){if(sel&&!e.target.closest(".mark")){var b=sel;sel=null;b.classList.remove("sel");hideTip();drop(b.dataset.who,b.dataset.ext,sl)}})});
+  function showTip(b,t){tip.textContent=t;var r=b.getBoundingClientRect();tip.style.left=Math.min(r.left+20,window.innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(r.bottom+4)+"px";tip.classList.add("show")}
+  function hideTip(){tip.classList.remove("show")}
+  function drop(who,ext,sl){
+    if(state.closed)return false;
+    if(sl.dataset.slot!==SLOT_OF[ext]){sl.classList.remove("reject");void sl.offsetWidth;sl.classList.add("reject");status.textContent="Этот слот не для файла ."+ext+".";return false}
+    if(state.who&&state.who!==who){state.files={};status.textContent="Карточка очищена: в одной карточке — один информант ("+CH[who].n+").";}
+    else status.textContent="Файл добавлен в карточку.";
+    state.who=who;state.files[ext]=true;render();return true;
+  }
+  function fname(ext){return (state.anon?"Treasure_Island_23_1":state.who+"_1")+"."+ext}
+  function markHtml(bad,good,neutral){
+    if(!state.anon)return'<span class="mark" role="button" tabindex="0">'+bad+'</span>';
+    return'<span class="mark '+(neutral?"neutral":"ok")+'">'+good+'</span>';
+  }
+  function trHtml(s){return esc(s).replace(/\[([^\]]+)\]/g,function(_,n){return state.anon?'<span class="nm-anon">[ИМЯ]</span>':'<span class="nm-red">['+n+']</span>'})}
+  function wave(){var h="";for(var i=0;i<60;i++)h+='<i style="height:'+(4+Math.round(Math.abs(Math.sin(i*1.7)+Math.sin(i*.43))*8))+'px"></i>';return h}
+  function portrait(k){
+    var acc={Jim:'<path d="M4 52h48" stroke="#9fb3d1"/><path d="M38 20v26M38 22l10 14H38" stroke="#7f8a99" fill="#e6ecf5"/>',Livesey:'<path d="M36 38h10v3H36z" fill="#7a5a3a"/><path d="M46 37q3-6 0-9" stroke="#bbb" fill="none"/>',Silver:'<path d="M40 16q8 0 8 8l-6 2q-4-4-2-10z" fill="#5CB85C"/><circle cx="45" cy="20" r="1" fill="#222"/>',Gunn:'<path d="M18 46l4-6 3 6 4-6 3 6 4-6 3 6" stroke="#a08a6a" fill="none"/>'}[k];
+    return'<svg width="72" height="58" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#f1f3f6"/><circle cx="26" cy="22" r="9" fill="#c9cfd8"/><path d="M10 56q2-20 16-20t16 20z" fill="#c9cfd8"/>'+acc+'</svg>';
+  }
+  function render(){
+    var c=state.who?CH[state.who]:null;
+    $$(".f-slot").forEach(function(sl){
+      var s=sl.dataset.slot,ext={audio:"m4a",text:"txt",meta:"pdf",img:"jpg"}[s],has=c&&state.files[ext];
+      var old=$(".f-drop,.f-content",sl);var h;
+      if(!has){if(old&&old.classList.contains("f-drop"))return;var dr=el("div","f-drop",{audio:"Перетащите аудиофайл (.m4a)",text:"Перетащите расшифровку (.txt)",meta:"Перетащите согласие (.pdf)",img:"Перетащите фото (.jpg)"}[s]);old&&old.replaceWith(dr);return}
+      var fn='<div class="f-fname">'+fileIcon(fname(ext),14)+fname(ext)+'</div>';
+      if(s==="audio")h=fn+'<div class="player'+(state.anon?" masked":"")+'"><span class="pb"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></span><span class="wave">'+wave()+'</span><span class="tm">0:00 / '+c.dur+'</span></div>'+markHtml("Биометрия не закрыта","Голос маскирован");
+      else if(s==="text")h=fn+'<div class="tr">«'+trHtml(c.tr)+'»</div>'+markHtml("Имя не скрыто","Имена заменены на [ИМЯ]");
+      else if(s==="meta"){
+        h=fn+'<dl class="meta"><dt>Экспедиция</dt><dd>«Остров сокровищ»</dd><dt>Дата</dt><dd>1750</dd><dt>Место</dt><dd>'+c.place+'</dd><dt>Информант</dt><dd>'+(state.anon?'<span class="nm-anon">[ИМЯ]</span>':'<span class="nm-red">'+c.n+'</span>')+'</dd><dt>Собиратель</dt><dd>'+c.col+'</dd></dl>';
+        if(c.consent)h+='<span class="mark ok">Согласие: есть</span>';
+        else h+=state.anon?'<span class="mark neutral">Согласие: запрошено</span>':'<span class="mark" role="button" tabindex="0">Согласие: отсутствует</span>';
+      }
+      else h=fn+'<div class="thumb">'+portrait(state.who)+'<span class="cap">'+c.photo+'</span></div>'+markHtml("Авторское право не определено","Права проверены");
+      var cont=el("div","f-content",h);old.replaceWith(cont);
+    });
+    $$(".mark[role=button]",form).forEach(function(m){m.addEventListener("click",revealToggle);m.addEventListener("keydown",function(e){if(e.key==="Enter")revealToggle()})});
+    fileEls.forEach(function(f){f.classList.toggle("used",f.dataset.who===state.who&&!!state.files[f.dataset.ext])});
+    check();
+  }
+  function revealToggle(){if(!anonL.classList.contains("show")){anonL.classList.add("show");status.textContent="Включите «Анонимизировать», чтобы снять красные пометки."}else{anonL.style.boxShadow="0 0 0 3px var(--accent-line)";setTimeout(function(){anonL.style.boxShadow=""},400)}}
+  cb.addEventListener("change",function(){state.anon=cb.checked;$$(".f-content",form).forEach(function(x){x.replaceWith(el("div","f-drop"))});render();status.textContent=state.anon?(state.who==="Silver"?"Анонимизация включена. Согласие она не заменяет: запрос отправлен.":"Анонимизация включена."):"Анонимизация выключена."});
+  function check(){
+    var full=["m4a","txt","pdf","jpg"].every(function(e){return state.files[e]});
+    if(full&&state.anon&&!state.closed){
+      state.closed=true;status.textContent="Карточка записана.";
+      setTimeout(function(){
+        form.classList.add("closed");
+        $("#cd-saved-meta").textContent="Treasure_Island_23_1 · аудио, текст, изображение · доступ: Authorized"+(state.who==="Silver"?" · согласие запрошено":"");
+        saved.classList.add("show");fin.classList.add("show");
+      },700);
+    }
+  }
+  $("#cd-reopen").addEventListener("click",function(){var open=form.classList.toggle("closed");$("#cd-reopen").textContent=open?"Открыть":"Свернуть"});
+})();
+
+/* ================= АКТ 6. ЧЕСТНОСТЬ ================= */
+(function(){
+  var DOCS=[
+    ["Шаблон_метаданных.xlsx","Лист Excel","Поля для описания интервью: кто, где, когда, кем записано."],
+    ["Руководство_по_выгрузке.pdf","Документ PDF","Как подготовить интервью к публикации."],
+    ["Регламент_доступа.pdf","Документ PDF","Public / Authorized / Restricted / Admin Only — что можно, кому и при каких условиях."],
+    ["Формы_согласий.docx","Документ Word","Три варианта: на интервью, на цифровое хранение, на публикацию. С полями для подписи и даты."],
+    ["Обязательство_исследователя.docx","Документ Word","Что исследователь обязуется не делать с материалами архива."]
+  ];
+  var btn=$("#hn-status"),list=$("#hn-list"),prev=$("#hn-prev"),fin=$("#hn-final");
+  DOCS.forEach(function(d){
+    var b=el("button","hn-doc",'<span class="n">'+fileIcon(d[0],18)+'<span>'+d[0]+'</span></span><span class="ty">'+d[1]+'</span>');
+    b.addEventListener("click",function(){$$(".hn-doc",list).forEach(function(x){x.classList.remove("on")});b.classList.add("on");prev.classList.remove("show");setTimeout(function(){prev.innerHTML="<b>"+esc(d[0])+"</b> — "+esc(d[2]);prev.classList.add("show")},120)});
+    list.appendChild(b);
+  });
+  btn.addEventListener("click",function(){var o=list.classList.toggle("open");btn.setAttribute("aria-expanded",o);if(o)fin.classList.add("show")});
+})();
+
+/* ================= АКТ 7. СУНДУК ================= */
+(function(){
+  var HINTS=[
+    ["карта_острова.jpg","На карте крестик. Под крестиком — не золото. Под крестиком — <mark>Шаблон_метаданных.xlsx</mark>."],
+    ["попугай_крик.mp3","Попугай кричит: „Пиастры! Пиастры!“ Но пиастры — это не золото. Это <mark>Регламент_доступа.pdf</mark>."],
+    ["Согласие_Сильвер_НЕТ.pdf","Сильвер не подписал. А без подписи — <mark>Формы_согласий.docx</mark>."]
+  ];
+  $$(".ch-hint").forEach(function(b){
+    var h=HINTS[+b.dataset.hint];b.innerHTML=fileIcon(h[0],40)+'<span class="nm">'+h[0]+'</span>';
+    b.addEventListener("click",function(){b.classList.add("seen");dialog({title:h[0]+" — Блокнот",cls:"notepad",menu:'<div class="menu"><span>Файл</span><span>Правка</span><span>Формат</span><span>Вид</span></div>',bodyHtml:h[1]})});
+  });
+  $("#ch-xlsx").innerHTML=fileIcon("Шаблон_метаданных.xlsx",44)+'<span class="nm">Шаблон_метаданных.xlsx</span>';
+  var ins=$$("#ch-code input"),code=$("#ch-code"),msg=$("#ch-msg"),center=$("#ch-center"),opened=false;
+  ins.forEach(function(inp,i){
+    inp.addEventListener("input",function(){inp.value=inp.value.replace(/[^a-zа-яё]/gi,"").toUpperCase();if(inp.value.length>=4&&ins[i+1])ins[i+1].focus()});
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter")tryOpen();if(e.key==="Backspace"&&!inp.value&&ins[i-1])ins[i-1].focus()});
+    inp.addEventListener("paste",function(e){var t=(e.clipboardData||window.clipboardData).getData("text");var p=t.split(/[^a-z]+/i).filter(Boolean);if(p.length===3){e.preventDefault();p.forEach(function(v,j){ins[j].value=v.toUpperCase()})}});
+  });
+  function tryOpen(){
+    if(opened)return;
+    var v=ins.map(function(i){return i.value.trim().toLowerCase()});
+    if(v[0]==="xlsx"&&v[1]==="pdf"&&v[2]==="docx"){
+      opened=true;center.classList.add("ch-open");ins.forEach(function(i){i.disabled=true});$("#ch-open").disabled=true;msg.textContent="Замок открыт.";
+      setTimeout(function(){$("#ch-inside").classList.add("show");$("#ch-final").classList.add("show")},320);
+    }else{
+      code.classList.add("err");msg.textContent="Неверный код.";
+      setTimeout(function(){code.classList.remove("err");ins.forEach(function(i){i.value=""});ins[0].focus()},500);
+    }
+  }
+  $("#ch-open").addEventListener("click",tryOpen);
+})();
+
+})();
+</script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
